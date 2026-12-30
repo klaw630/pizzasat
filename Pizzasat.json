@@ -1,0 +1,131 @@
+{
+    "pizzasat_bpsk_tlm": {
+        "name": "PizzaSat BPSK TLM",
+        "live": [
+            1,
+            2
+        ],
+        "frequencies": [
+            [
+                "BPSK TLM",
+                869.525e6
+            ]
+        ],
+        "parameters": {
+            "samplerate": {
+                "value": 280e3
+            }
+        },
+        "work": {
+            "baseband": {},
+            "soft": {
+                "module": "psk_demod",
+                "parameters": {
+                    "constellation": "bpsk",
+                    "symbolrate": 70000,
+                    "rrc_alpha": 0.35,
+                    "pll_bw": 0.01
+                }
+            },
+            "cadu": {
+                "module": "ccsds_conv_concat_decoder",
+                "parameters": {
+                    "constellation": "bpsk",
+                    "cadu_size": 8192,
+                    "nrzm": true,
+                    "derandomize": true,
+                    "viterbi_ber_thresold": 0.300,
+                    "viterbi_outsync_after": 20,
+                    "rs_type": "rs223",
+                    "rs_i": 4
+                }
+            }
+        }
+    },
+    "pizzasat_qpsk_tlm": {
+        "name": "PizzaSat QPSK TLM",
+        "live": [
+            1,
+            2
+        ],
+        "frequencies": [
+            [
+                "QPSK TLM",
+                869.525e6
+            ]
+        ],
+        "parameters": {
+            "samplerate": {
+                "value": 280e3
+            }
+        },
+        "work": {
+            "baseband": {},
+            "soft": {
+                "module": "psk_demod",
+                "parameters": {
+                    "constellation": "oqpsk",
+                    "symbolrate": 70000,
+                    "rrc_alpha": 0.35,
+                    "pll_bw": 0.001
+                }
+            },
+            "cadu": {
+                "module": "ccsds_conv_concat_decoder",
+                "parameters": {
+                    "constellation": "oqpsk",
+                    "cadu_size": 8192,
+                    "nrzm": true,
+                    "derandomize": true,
+                    "viterbi_ber_thresold": 0.300,
+                    "viterbi_outsync_after": 20,
+                    "rs_type": "rs223",
+                    "rs_i": 4
+                }
+            }
+        }
+    },
+    "pizzasat_gfsk_tlm": {
+        "name": "PizzaSat RS41 TLM",
+        "live": [
+            1,
+            2
+        ],
+        "frequencies": [
+            [
+                "GFSK TLM",
+                434.500e6
+            ]
+        ],
+        "parameters": {
+            "samplerate": {
+                "value": 280e3
+            }
+        },
+        "work": {
+            "baseband": {},
+            "soft": {
+                "module": "fsk_demod",
+                "parameters": {
+                    "symbolrate": 70000,
+                    "rrc_alpha": 0.35,
+                    "lpf_cutoff": 60000,
+                    "lpf_transition_width": 15000
+                }
+            },
+            "cadu": {
+                "module": "ccsds_conv_concat_decoder",
+                "parameters": {
+                    "constellation": "bpsk",
+                    "cadu_size": 8192,
+                    "nrzm": true,
+                    "derandomize": true,
+                    "viterbi_ber_thresold": 0.300,
+                    "viterbi_outsync_after": 20,
+                    "rs_type": "rs223",
+                    "rs_i": 4
+                }
+            }
+        }
+    }
+}
