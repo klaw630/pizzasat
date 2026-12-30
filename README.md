@@ -46,3 +46,9 @@ Since I'm lazy to make a product decoder for Satdump, you need to run [cadu.py](
 - get an IQ modulator so I can transmit PSK
 - two-way communication between the sat and ground station (impossible on v0.1)
 - send pictures from a camera or upload pictures to the sat that it'll transmit
+# Pizzasat
+Our precious radio study group likes satellites. We want to make a working model.
+
+# How it works
+Main branch will be synchronized with the newest files.
+All versions are in separate branches.
