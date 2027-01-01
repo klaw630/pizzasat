@@ -95,6 +95,10 @@
             [
                 "GFSK TLM",
                 434.500e6
+            ],
+            [
+                "GFSK IMG",
+                434.800e6
             ]
         ],
         "parameters": {
